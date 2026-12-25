@@ -1,19 +1,15 @@
 # Asit Maharana — Portfolio
 
-A responsive, futuristic personal portfolio built with plain HTML, CSS, and JavaScript.
+A responsive portfolio for Asit Maharana, Java backend engineer focused on Spring Boot systems and applied LLM/RAG work. Built with HTML, CSS, and JavaScript.
 
 ## Run locally
-
-Open `index.html` in a browser, or start a local server:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Then visit <http://localhost:8000>.
+Open <http://localhost:8000>.
 
-## Personalize
+## Profile content
 
-- Replace the introductory copy and project placeholders in `index.html` with your bio and real work.
-- Update `hello@example.com` to your contact address.
-- Add social links or a resume link to the header or contact section.
+Experience, projects, skills, education, and training are based on the supplied resumes and certificate. The site links to LinkedIn and intentionally leaves out personal phone and email details.

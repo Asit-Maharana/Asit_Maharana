@@ -7,7 +7,7 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 
-document.querySelectorAll(".section-heading, .about-layout, .work-intro, .project-card, .contact-layout").forEach((element) => {
+document.querySelectorAll(".section-kicker, .about-grid, .section-title-row, .job, .project, .skill-card, .education-item, .credential, .contact-wrap").forEach((element) => {
   element.classList.add("reveal");
   observer.observe(element);
 });
