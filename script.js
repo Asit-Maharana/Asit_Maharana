@@ -7,8 +7,9 @@ const observer = new IntersectionObserver((entries) => {
   });
 }, { threshold: 0.12 });
 
-document.querySelectorAll(".section-kicker, .about-grid, .section-title-row, .job, .project, .skill-card, .education-item, .credential, .contact-wrap").forEach((element) => {
+document.querySelectorAll(".hero-copy > *, .hero-portrait-wrap, .hero-bottom, .section-kicker, .about-grid, .section-title-row, .job, .job-body li, .project, .skill-card, .education-item, .credential, .contact-wrap, .footer > *").forEach((element, index) => {
   element.classList.add("reveal");
+  element.style.setProperty("--reveal-delay", `${Math.min(index % 6, 5) * 85}ms`);
   observer.observe(element);
 });
 
