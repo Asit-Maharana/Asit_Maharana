@@ -107,15 +107,10 @@ if (particleCanvas && portraitImage && particleContext) {
     const imageData = sourceContext.getImageData(0, 0, resolution, resolution).data;
     const particles = [];
     const spacing = 3;
-    const center = resolution / 2;
-    const radius = resolution * 0.477;
-
     for (let y = 2; y < resolution; y += spacing) {
       for (let x = 2; x < resolution; x += spacing) {
-        const dx = x - center;
-        const dy = y - center;
-        if (dx * dx + dy * dy > radius * radius) continue;
         const offset = (y * resolution + x) * 4;
+        if (imageData[offset + 3] < 96) continue;
         const red = imageData[offset];
         const green = imageData[offset + 1];
         const blue = imageData[offset + 2];

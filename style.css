@@ -43,3 +43,12 @@
 .portrait-scanline{position:absolute;z-index:3;inset:8px;background:linear-gradient(transparent 0%,rgba(104,241,238,0) 48%,rgba(104,241,238,.62) 50%,rgba(104,241,238,0) 52%,transparent 100%);height:100%;clip-path:polygon(14% 0,100% 6%,87% 100%,0 89%);pointer-events:none;animation:scan-pass 4.8s ease-in-out infinite}
 @keyframes scan-pass{0%,12%{transform:translateY(-100%);opacity:0}23%{opacity:.5}54%{transform:translateY(45%);opacity:.38}72%,100%{transform:translateY(100%);opacity:0}}
 @media(prefers-reduced-motion:reduce){.portrait-scanline{display:none}}
+
+/* Use the supplied portrait as a clean cutout over a quiet, dark halo. */
+.hero-portrait-wrap{filter:drop-shadow(0 0 34px rgba(104,241,238,.12))}
+.hero-portrait-wrap:before{inset:-9%;background:radial-gradient(ellipse at 50% 48%,rgba(104,241,238,.19),rgba(73,72,145,.09) 42%,transparent 70%);clip-path:none;transform:none;opacity:1}
+.hero-portrait-wrap:after{inset:-9%;clip-path:none;border-radius:50%;opacity:.22;mask-image:radial-gradient(ellipse,transparent 54%,black 55%,transparent 56%)}
+.portrait-outline{inset:2%;background:transparent;border:1px solid rgba(104,241,238,.25);border-radius:50%;clip-path:none;transform:none}
+.portrait{inset:0;width:100%;height:100%;object-fit:contain;clip-path:none;filter:saturate(.88) contrast(1.04);}
+.portrait-particles{inset:0;width:100%;height:100%;clip-path:none}
+.portrait-scanline{inset:0;clip-path:none;mask-image:linear-gradient(transparent 0%,black 18%,black 82%,transparent 100%)}
