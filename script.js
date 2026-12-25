@@ -5,11 +5,11 @@ const observer = new IntersectionObserver((entries) => {
       observer.unobserve(entry.target);
     }
   });
-}, { threshold: 0.12 });
+}, { threshold: 0.06, rootMargin: "0px 0px -28px 0px" });
 
-document.querySelectorAll(".hero-copy > *, .hero-portrait-wrap, .hero-bottom, .section-kicker, .about-grid, .section-title-row, .job, .job-body li, .project, .skill-card, .education-item, .credential, .contact-wrap, .footer > *").forEach((element, index) => {
+document.querySelectorAll(".hero-copy > *, .hero-portrait-wrap, .hero-bottom, .section-kicker, .about-grid, .section-title-row, .job, .project, .skill-card, .education-item, .credential, .contact-wrap, .footer > *").forEach((element, index) => {
   element.classList.add("reveal");
-  element.style.setProperty("--reveal-delay", `${Math.min(index % 6, 5) * 85}ms`);
+  element.style.setProperty("--reveal-delay", `${(index % 4) * 58}ms`);
   observer.observe(element);
 });
 
