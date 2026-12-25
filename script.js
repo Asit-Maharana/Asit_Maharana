@@ -118,11 +118,13 @@ if (particleCanvas && portraitImage && particleContext) {
         const luminance = (red * 0.299 + green * 0.587 + blue * 0.114) / 255;
         if (luminance < 0.045 && Math.random() < 0.56) continue;
         const tint = Math.random() > 0.975 ? 1 : 0;
+        const angle = Math.random() * Math.PI * 2;
+        const distance = resolution * (0.38 + Math.random() * 0.75);
         particles.push({
           x,
           y,
-          scatterX: Math.random() * resolution,
-          scatterY: Math.random() * resolution,
+          scatterX: x + Math.cos(angle) * distance,
+          scatterY: y + Math.sin(angle) * distance,
           size: 0.75 + Math.random() * 0.75,
           color: tint
             ? `rgba(255,90,101,${0.36 + luminance * 0.56})`
@@ -143,12 +145,12 @@ if (particleCanvas && portraitImage && particleContext) {
       let form = reducedMotion ? 1 : cycle < 1450 ? cycle / 1450 : cycle < 6500 ? 1 : 1 - (cycle - 6500) / 2500;
       form = Math.max(0, Math.min(1, form));
       form = form * form * (3 - 2 * form);
-      portraitImage.style.setProperty("--portrait-image-opacity", (0.12 + form * 0.58).toFixed(2));
+      portraitImage.style.setProperty("--portrait-image-opacity", (0.32 + form * 0.62).toFixed(2));
       particleContext.clearRect(0, 0, resolution, resolution);
       for (const particle of particles) {
         const x = particle.scatterX + (particle.x - particle.scatterX) * form;
         const y = particle.scatterY + (particle.y - particle.scatterY) * form;
-        particleContext.globalAlpha = 0.14 + form * 0.86;
+        particleContext.globalAlpha = 0.08 + form * 0.58;
         particleContext.fillStyle = particle.color;
         particleContext.fillRect(x, y, particle.size, particle.size);
       }

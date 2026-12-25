@@ -93,3 +93,38 @@
 .skills-section{clip-path:none;border-block:1px solid #ffffff0d;}
 .skill-card{clip-path:none;}
 .hero-actions .button:hover,.nav-cta:hover,.contact-button:hover{transform:translateY(-2px);}
+
+/* Anime inspired opening sequence: luminous orbital portrait, drifting stars, and measured reveals. */
+.fx-canvas{opacity:.56;mask-image:none;}
+.hero{background:radial-gradient(ellipse at 80% 44%,rgba(29,73,139,.2),transparent 48%),radial-gradient(ellipse at 35% 100%,rgba(255,64,100,.07),transparent 44%);}
+.hero-portrait-wrap{z-index:2;}
+.hero-arc{position:absolute;z-index:1;right:2%;top:12%;font:clamp(210px,33vw,440px)/.8 var(--display);letter-spacing:-.06em;color:transparent;-webkit-text-stroke:1px rgba(104,241,238,.075);pointer-events:none;user-select:none;animation:arc-breathe 5.5s ease-in-out infinite;}
+.portrait-outline{z-index:3;animation:aura-breathe 4.4s ease-in-out infinite;}
+.portrait-outline:before{content:"";position:absolute;left:50%;top:50%;width:124%;height:37%;border:1px solid rgba(104,241,238,.58);border-radius:50%;transform:translate(-50%,-50%) rotate(-28deg);box-shadow:0 0 15px rgba(104,241,238,.22),inset 0 0 12px rgba(104,241,238,.08);animation:orbit-turn 9s linear infinite;}
+.portrait-outline:after{content:"";position:absolute;right:10%;top:8%;width:7px;height:7px;border-radius:50%;background:#f9ffff;box-shadow:0 0 8px 3px var(--cyan),0 0 25px 8px rgba(104,241,238,.36);animation:signal-pulse 1.8s ease-in-out infinite;}
+.portrait-particles{inset:-15%;width:130%;height:130%;clip-path:circle(50% at 50% 50%);mask-image:radial-gradient(circle,black 48%,transparent 98%);mix-blend-mode:screen;}
+.portrait-signal{position:absolute;z-index:4;top:-23px;right:5%;font:7px var(--mono);letter-spacing:.15em;color:var(--cyan);animation:signal-flicker 3s ease-in-out infinite;}
+.portrait-tag{animation:tag-hover 4.5s ease-in-out infinite;}
+.hero h1 em{animation:title-energy 3.3s ease-in-out infinite alternate;}
+.status-dot{animation:signal-pulse 1.5s ease-in-out infinite;}
+.hero-summary{position:relative;}
+.hero-summary:before{content:"";position:absolute;left:-2px;top:0;width:2px;height:100%;background:linear-gradient(transparent,var(--coral),var(--cyan),transparent);transform-origin:top;animation:summary-scan 3.5s ease-in-out infinite;}
+.project-art{transition:transform .35s ease,border-color .35s ease,box-shadow .35s ease;}
+.data-grid i{animation:cell-flash 2.2s ease-in-out infinite;}
+.data-grid i:nth-child(3n){animation-delay:.5s}.data-grid i:nth-child(4n){animation-delay:1s}.data-grid i:nth-child(5){animation-delay:1.5s}
+.health-ring{animation:ring-pulse 3.2s ease-in-out infinite;}
+.rag-node{animation:signal-pulse 2s ease-in-out infinite;}
+.skill-card{transition:transform .32s ease,border-color .32s ease,box-shadow .32s ease;}
+.skill-card:hover{transform:translateY(-5px);box-shadow:0 15px 42px rgba(0,0,0,.26),0 0 0 1px rgba(104,241,238,.28);}
+@keyframes orbit-turn{from{transform:translate(-50%,-50%) rotate(-28deg)}to{transform:translate(-50%,-50%) rotate(332deg)}}
+@keyframes aura-breathe{0%,100%{box-shadow:0 0 24px rgba(104,241,238,.07),inset 0 0 26px rgba(104,241,238,.025)}50%{box-shadow:0 0 48px rgba(104,241,238,.18),inset 0 0 38px rgba(104,241,238,.08)}}
+@keyframes signal-pulse{0%,100%{opacity:.56;filter:brightness(.9);transform:scale(.88)}50%{opacity:1;filter:brightness(1.5);transform:scale(1.12)}}
+@keyframes signal-flicker{0%,7%,10%,64%,67%,100%{opacity:.76}8%,66%{opacity:.25}}
+@keyframes title-energy{from{text-shadow:3px 3px 0 rgba(255,90,101,.5),0 0 12px rgba(104,241,238,.06)}to{text-shadow:3px 3px 0 rgba(255,90,101,.78),0 0 24px rgba(104,241,238,.32)}}
+@keyframes tag-hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes summary-scan{0%,100%{transform:scaleY(.12);opacity:.2}50%{transform:scaleY(1);opacity:.85}}
+@keyframes cell-flash{0%,100%{opacity:.48;filter:brightness(.85)}50%{opacity:1;filter:brightness(1.6)}}
+@keyframes ring-pulse{0%,100%{box-shadow:0 0 0 12px #68f1ee0b,0 0 0 25px #68f1ee07}50%{box-shadow:0 0 0 16px #68f1ee12,0 0 0 32px #68f1ee09}}
+@keyframes arc-breathe{0%,100%{opacity:.48;transform:translateY(0)}50%{opacity:.9;transform:translateY(-8px)}}
+@media(max-width:650px){.hero-arc{display:none}.portrait-signal{top:-18px;font-size:6px}.portrait-outline:before{width:116%;height:32%}}
+@media(prefers-reduced-motion:reduce){.hero-arc,.portrait-outline,.portrait-outline:before,.portrait-outline:after,.portrait-tag,.hero h1 em,.status-dot,.hero-summary:before,.data-grid i,.health-ring,.rag-node,.portrait-signal{animation:none!important}}
