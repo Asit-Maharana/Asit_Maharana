@@ -1,6 +1,29 @@
 const root = document.documentElement;
 root.classList.add("js-ready");
 
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const intro = document.querySelector("#cinematic-intro");
+if (intro && !reducedMotion) {
+  let hasSeenIntro = false;
+  try {
+    hasSeenIntro = localStorage.getItem("asit-cinematic-intro-seen") === "yes";
+    if (!hasSeenIntro) localStorage.setItem("asit-cinematic-intro-seen", "yes");
+  } catch {
+    hasSeenIntro = false;
+  }
+  if (!hasSeenIntro) {
+    document.body.classList.add("is-intro-active");
+    window.setTimeout(() => {
+      document.body.classList.remove("is-intro-active");
+      intro.remove();
+    }, 2900);
+  } else {
+    intro.remove();
+  }
+} else {
+  intro?.remove();
+}
+
 const menuButton = document.querySelector(".menu-toggle");
 const navigation = document.querySelector(".primary-nav");
 const closeMenu = () => {
@@ -17,8 +40,24 @@ menuButton?.addEventListener("click", () => {
 navigation?.querySelectorAll("a").forEach((link) => link.addEventListener("click", closeMenu));
 document.addEventListener("keydown", (event) => { if (event.key === "Escape") closeMenu(); });
 
+const skillNotes = {
+  "Backend": "Core runtime and web framework for APIs and microservices.",
+  "Database & messaging": "Persistence works with Spring Data; Kafka handles events and Redis supports caching.",
+  "Security & API platform": "Authentication and authorization define how clients and services access APIs.",
+  "Cloud & DevOps": "Tools for packaging, automating, deploying and observing backend services.",
+  "AI / GenAI": "Learning stack for semantic retrieval and grounded language model responses.",
+  "Frontend": "Client technologies and API contracts used in product integration."
+};
+document.querySelectorAll(".skill-card").forEach((card) => {
+  const category = card.querySelector("h3")?.textContent.trim();
+  const note = skillNotes[category];
+  if (!note) return;
+  card.querySelectorAll(".skill-list span").forEach((technology) => {
+    technology.title = `${technology.textContent.trim()} · ${note}`;
+  });
+});
+
 const revealItems = document.querySelectorAll(".reveal");
-const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 if (reducedMotion || !("IntersectionObserver" in window)) {
   revealItems.forEach((item) => item.classList.add("is-visible"));
 } else {
@@ -54,6 +93,7 @@ updateScrollUi();
 if ("IntersectionObserver" in window) {
   const activeObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
+      entry.target.classList.toggle("is-active", entry.isIntersecting);
       if (!entry.isIntersecting) return;
       entry.target.classList.add("is-entered");
       navLinks.forEach((link) => {
@@ -64,6 +104,19 @@ if ("IntersectionObserver" in window) {
     });
   }, { rootMargin: "-30% 0px -58% 0px" });
   sections.forEach((section) => activeObserver.observe(section));
+}
+
+const architecture = document.querySelector(".architecture-wires");
+if (architecture && "IntersectionObserver" in window) {
+  if (reducedMotion) architecture.pauseAnimations();
+  else {
+    architecture.pauseAnimations();
+    const architectureObserver = new IntersectionObserver(([entry]) => {
+      if (entry.isIntersecting) architecture.unpauseAnimations();
+      else architecture.pauseAnimations();
+    }, { threshold: 0.12 });
+    architectureObserver.observe(architecture);
+  }
 }
 
 document.querySelector("#year").textContent = new Date().getFullYear();
