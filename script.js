@@ -55,6 +55,7 @@ if ("IntersectionObserver" in window) {
   const activeObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
+      entry.target.classList.add("is-entered");
       navLinks.forEach((link) => {
         const active = link.getAttribute("href") === `#${entry.target.id}`;
         if (active) link.setAttribute("aria-current", "location");
