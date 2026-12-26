@@ -1,15 +1,22 @@
 # Asit Maharana — Portfolio
 
-A responsive portfolio for Asit Maharana, Java backend engineer focused on Spring Boot systems and applied LLM/RAG work. Built with HTML, CSS, and JavaScript.
+A responsive, static portfolio for Java backend engineering and applied AI. Built with semantic HTML, CSS and vanilla JavaScript for GitHub Pages.
 
 ## Run locally
+
+Open `index.html` directly, or run a static server from this folder:
 
 ```sh
 python3 -m http.server 8000
 ```
 
-Open <http://localhost:8000>.
+## Publish with GitHub Pages
 
-## Profile content
+In the repository, open **Settings → Pages** and choose **Deploy from a branch**, branch `main`, folder `/ (root)`. The site URL is `https://asit-maharana.github.io/Asit_Maharana/`.
 
-Experience, projects, skills, education, and training are based on the supplied resumes and certificate. The site links to LinkedIn and intentionally leaves out personal phone and email details.
+## Structure
+
+- `index.html` — portfolio sections, SEO metadata and Person structured data
+- `style.css` — responsive dark design system and motion
+- `script.js` — navigation, scroll progress, active section and reveal interactions
+- `assets/` — optimized portrait, résumé PDF and favicon
