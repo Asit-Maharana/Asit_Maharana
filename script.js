@@ -58,8 +58,10 @@ document.querySelectorAll(".skill-card").forEach((card) => {
 });
 
 const revealItems = document.querySelectorAll(".reveal");
+const hero = document.querySelector(".hero");
 if (reducedMotion || !("IntersectionObserver" in window)) {
   revealItems.forEach((item) => item.classList.add("is-visible"));
+  hero?.classList.add("is-active", "is-entered");
 } else {
   const revealObserver = new IntersectionObserver((entries, observer) => {
     entries.forEach((entry) => {
